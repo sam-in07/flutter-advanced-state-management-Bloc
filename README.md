@@ -1,3 +1,7 @@
+## Demo video 
+[![Watch the video](https://img.youtube.com/vi/90AgT_cf8AY/0.jpg)](https://youtu.be/90AgT_cf8AY)
+
+
 # Flutter State Management with BLoC - Learning Project
 
 This project demonstrates state management concepts in Flutter using the BLoC (Business Logic Component) pattern. It's designed as a comprehensive learning resource for beginners to understand state management, BLoC, Cubit, and separation of concerns.
