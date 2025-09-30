@@ -2,7 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:equatable/equatable.dart';
 
-// Form State
+/// `FormState` is a class that represents the state of the form.
+/// It extends `Equatable` to allow for easy comparison of states.
+///
+/// It holds all the data related to the form fields (name, email, password, confirmPassword),
+/// as well as the status of the form (isSubmitting, isSuccess) and any error messages.
+///
+/// The `copyWith` method is used to create a new instance of `FormState` with updated values,
+/// which is a common pattern in immutable state management.
+/// Getter methods like `isValid`, `nameError`, `emailError`, etc., provide validation logic for the form fields.
 class FormState extends Equatable {
   final String name;
   final String email;
@@ -22,6 +30,19 @@ class FormState extends Equatable {
     this.errorMessage,
   });
 
+  /// `copyWith` is a common pattern in immutable state management.
+  /// It creates a new instance of `FormState` with some updated values.
+  ///
+  /// Parameters:
+  /// - `name`: The new value for the name field. If null, the current value is used.
+  /// - `email`: The new value for the email field. If null, the current value is used.
+  /// - `password`: The new value for the password field. If null, the current value is used.
+  /// - `confirmPassword`: The new value for the confirmPassword field. If null, the current value is used.
+  /// - `isSubmitting`: The new value for the isSubmitting flag. If null, the current value is used.
+  /// - `isSuccess`: The new value for the isSuccess flag. If null, the current value is used.
+  /// - `errorMessage`: The new value for the errorMessage. This can be null.
+  ///
+  /// Returns a new `FormState` instance.
   FormState copyWith({
     String? name,
     String? email,
@@ -31,6 +52,7 @@ class FormState extends Equatable {
     bool? isSuccess,
     String? errorMessage,
   }) {
+    // existing value check korbe
     return FormState(
       name: name ?? this.name,
       email: email ?? this.email,
@@ -75,7 +97,22 @@ class FormState extends Equatable {
     if (password != confirmPassword) return 'Passwords do not match';
     return null;
   }
+/*
+List<Object?>: এটি getter মেথডটির রিটার্ন টাইপ (return type)।•List: এর মানে হলো, মেথডটি একটি লিস্ট রিটার্ন করবে। লিস্ট হলো আইটেমগুলোর একটি ক্রমসহ (ordered) সংগ্রহ।•Object?: এটি লিস্টের ভিতরের আইটেমগুলোর টাইপ।•Object: Dart-এ Object হলো null ছাড়া অন্য সব অবজেক্টের মূল ক্লাস (base class)। অর্থাৎ, যেকোনো ধরনের ডেটা এখানে থাকতে পারে।•?: প্রশ্নবোধক চিহ্নটি নির্দেশ করে যে লিস্টের আইটেমগুলো null ও হতে পারে। সুতরাং, এই লিস্টে যেকোনো ধরনের অবজেক্ট অথবা null মান থাকতে পারে।•get props: এটি props নামে একটি getter মেথড ডিক্লেয়ার করে।•get: এই কিওয়ার্ডটি নির্দেশ করে যে props একটি getter। Getter হলো বিশেষ ধরনের মেথড যা কোনো অবজেক্টের প্রোপার্টি (property) পড়ার সুযোগ দেয়। আপনি এটি একটি সাধারণ ফিল্ডের (field) মতো করেই ব্যবহার করতে পারবেন,
+কোনো রকম ব্র্যাকেট বা প্রথম বন্ধনী (()) ছাড়াই (যেমন: myObject.props)।
+[name, email, password, confirmPassword, isSubmitting, isSuccess, errorMessage]: এটি একটি লিস্ট লিটারাল (list literal)। এটি একটি নতুন লিস্ট তৈরি করে, যার মধ্যে name, email, password, confirmPassword, isSubmitting, isSuccess, এবং errorMessage ভ্যারিয়েবলগুলোর বর্তমান মানগুলো থাকে। ধরে নেওয়া হচ্ছে যে এই ভ্যারিয়েবলগুলো একই ক্লাসের মধ্যে অথবা সেই স্কোপের (scope) মধ্যে ডিফাইন্ড (defined) আছে যেখানে এই props getter-টি লেখা হয়েছে।উদ্দেশ্য এবং সাধারণ ব্যবহার (সাধারণত equatable প্যাকেজের সাথে দেখা যায়):এই props getter-টি Dart-এ একটি খুবই প্রচলিত প্যাটার্ন, বিশেষ করে যখন আপনি এমন ক্লাস নিয়ে কাজ করেন যেগুলোকে তাদের মেমরি রেফারেন্সের (memory reference)
+পরিবর্তে তাদের প্রোপার্টিগুলোর মানের উপর ভিত্তি করে তুলনা করতে
+চান (value-based equality)।equatable প্যাকেজটি এই কাজের জন্য খুবই জনপ্রিয়।
+যখন আপনি এই প্যাকেজের Equatable ক্লাসটিকে এক্সটেন্ড (extend) করেন,
+তখন আপনি এই props getter-টিকে ওভাররাইড (override) করেন এবং সেই
+প্রোপার্টিগুলোর একটি লিস্ট রিটার্ন করেন যেগুলোকে দুটি অবজেক্ট সমান কিনা তা
+নির্ধারণ করার সময় বিবেচনা করা উচিত।সংক্ষেপে, এই কোডটি props নামে একটি
+getter ডিফাইন করে যা বিভিন্ন ইনস্ট্যান্স ভ্যারিয়েবলের (instance variables) বর্তমান
+মানগুলোর একটি লিস্ট রিটার্ন করে। এটি প্রায়শই অবজেক্টগুলোর মান-ভিত্তিক সমতা
+ (value-based equality) বাস্তবায়নের জন্য ব্যবহৃত হয়, এবং
+ এটি equatable-এর মতো প্যাকেজগুলোর সাথে যুক্ত থাকে।
 
+ */
   @override
   List<Object?> get props => [
     name,
